@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { normalizeRadioCountryInput } from '../../../src/data/radioCountry.js';
 import { lookup as lookupDns } from 'node:dns/promises';
 import { randomUUID } from 'node:crypto';
@@ -271,6 +273,20 @@ export function createRadioProxyMiddleware({
 
     const selected = [];
     const seen = new Set();
+    // Load custom local radio stations (Medan)
+    let customLocalStations = [];
+    try {
+      const customPath = path.resolve(process.cwd(), "config/radio_medan.json");
+      if (fs.existsSync(customPath)) {
+        const rawLocal = JSON.parse(fs.readFileSync(customPath, "utf8"));
+        customLocalStations = (Array.isArray(rawLocal) ? rawLocal : [])
+          .map(normalizeRadioBrowserStation)
+          .filter(Boolean);
+      }
+    } catch (err) {
+      console.warn("[Radio] Failed to load config/radio_medan.json:", err.message);
+    }
+
     const take = (station) => {
       if (
         !station ||
@@ -281,6 +297,7 @@ export function createRadioProxyMiddleware({
       seen.add(station.id);
       selected.push(station);
     };
+    customLocalStations.forEach(take);
     // Reserve country slots first; low-click regional stations cannot lose all
     // representation to the global charts. Keep room for all eight specialist
     // seeds (8 * 45) and global fill even at the eight-country limit (8 * 40).

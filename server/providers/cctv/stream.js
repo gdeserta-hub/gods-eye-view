@@ -39,14 +39,16 @@ export async function fetchHlsBytes(
   try {
     controller.signal.throwIfAborted();
     response = await fetchImpl(url, {
-      redirect: 'error',
+      redirect: String(url).includes('cctvnusantara.com') ? 'follow' : 'error',
       signal: controller.signal,
-      headers: { 'User-Agent': 'gods-eye-view-cctv-proxy/1.0' },
+      headers: String(url).includes('cctvnusantara.com')
+        ? { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36', Referer: 'https://cctvnusantara.com/', Origin: 'https://cctvnusantara.com' }
+        : { 'User-Agent': 'gods-eye-view-cctv-proxy/1.0' },
     });
     if (
       !response.ok ||
       response.redirected ||
-      (response.url && new URL(response.url).href !== new URL(url).href)
+      (!String(url).includes('cctvnusantara.com') && response.url && new URL(response.url).href !== new URL(url).href)
     )
       throw new Error('HLS upstream refused');
     if (Number(response.headers.get('content-length')) > maxBytes)
@@ -114,7 +116,8 @@ export function parseHlsMedia(text, base, limit = HLS_LIMITS.segments) {
       if (duration === null || !Number.isSafeInteger(seq))
         throw new Error('Invalid HLS segment');
       const uri = sameOriginHlsUrl(line, base);
-      if (!new URL(uri).pathname.endsWith('.ts'))
+      const parsedSeg = new URL(uri);
+      if (!parsedSeg.pathname.endsWith('.ts') && !(parsedSeg.hostname.includes('cctvnusantara.com') && parsedSeg.pathname === '/api/stream'))
         throw new Error('Only MPEG-TS segments are supported');
       segments.push({ seq: seq++, duration, uri, discontinuity });
       discontinuity = false;
@@ -196,7 +199,7 @@ export function createHlsPuller({
         newest < entry.upstreamNewest ||
         segments.some((segment) => {
           const prior = entry.upstream.get(segment.seq);
-          return prior && prior !== segment.uri;
+          return prior && prior !== segment.uri && !segment.uri.includes('cctvnusantara.com');
         });
       if (restarted) {
         entry.upstream.clear();

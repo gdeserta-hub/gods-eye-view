@@ -466,7 +466,7 @@ export function createProjection({
     runtime.mode = 'video';
     const feedType = parts.model.normalizeFeedType(record.camera.feedType);
     const video = document.createElement('video');
-    video.muted = true;
+    video.muted = false; video.volume = 1;
     video.playsInline = true;
     video.crossOrigin = 'anonymous';
     video.preload = 'auto';

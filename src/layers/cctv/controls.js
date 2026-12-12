@@ -518,7 +518,7 @@ export function createControls({
       stream,
       { onFailure = () => {}, onStills = () => {}, onVideo = () => {} } = {},
     ) {
-      video.muted = true;
+      video.muted = false; video.volume = 1;
       video.playsInline = true;
       video.crossOrigin = 'anonymous';
       video.preload = 'auto';

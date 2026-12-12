@@ -861,7 +861,9 @@ export async function fetchCctvImageFromUpstream(
     const upstream = await fetchWithinHost(
       url,
       {
-        headers: { 'User-Agent': cctvUpstreamUserAgent(url) },
+        headers: String(url).includes('cctvnusantara.com')
+        ? { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36', Referer: 'https://cctvnusantara.com/', Origin: 'https://cctvnusantara.com' }
+        : { 'User-Agent': cctvUpstreamUserAgent(url) },
         signal: controller.signal,
       },
       fetchImpl,

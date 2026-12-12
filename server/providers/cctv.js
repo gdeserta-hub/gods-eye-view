@@ -31,7 +31,7 @@ export { CCTV_FRAME_FETCH_TIMEOUT_MS, fetchCctvImageFromUpstream };
 
 /** An http(s) .m3u8 URL: what the HLS puller behind /media can play. */
 const isPullableHlsUrl = (url) =>
-  /^https?:\/\//i.test(url) && /\.m3u8(?:\?|$)/i.test(url);
+  /^https?:\/\//i.test(url) && (/\.m3u8(?:\?|$)/i.test(url) || url.includes("cctvnusantara.com/api/stream"));
 
 /**
  * Vite plugin: CCTV camera proxy with source registry, frame/media serving,
@@ -521,9 +521,9 @@ export function cctvProxy({ sourceRoot = process.cwd() } = {}) {
           // upstream request with them.
           const downstream = watchDownstreamClose(res);
           try {
-            const upstreamHeaders = {
-              'User-Agent': 'gods-eye-view-cctv-proxy/1.0',
-            };
+            const upstreamHeaders = String(mediaUrl).includes('cctvnusantara.com')
+              ? { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36', Referer: 'https://cctvnusantara.com/', Origin: 'https://cctvnusantara.com' }
+              : { 'User-Agent': 'gods-eye-view-cctv-proxy/1.0' };
             // Never forward the client's own string: a Range this proxy does
             // not accept is dropped and the request proceeds without one.
             const requestRange = sanitizeCctvRangeHeader(req.headers?.range);
