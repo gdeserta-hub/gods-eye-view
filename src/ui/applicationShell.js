@@ -89,6 +89,9 @@ import { icrfToFixedAxes } from '../sky/icrf.js';
 import { useWorldOverlayActionsStore } from './stores/worldOverlayActions.js';
 import { useAwarenessDirectionStore } from './stores/awarenessDirection.js';
 import { useHudStore } from './stores/hud.js';
+import { createMedanWeatherHud } from './medanWeatherHud.js';
+import { createFiberOpticHud } from './fiberOpticHud.js';
+import { createFiberOpticOverlay } from '../layers/fiberOptic/overlay.js';
 import { useDisplayStore } from './stores/display.js';
 import { usePanelChromeStore } from './stores/panelChrome.js';
 import { useLocaleStore } from './stores/locale.js';
@@ -535,6 +538,12 @@ export class StyleManager extends ShellFacade {
     // The view says whether it is on screen; off screen the HUD does no
     // readout work.
     hudStore.connect(this.hud);
+    this._medanWeatherHud = createMedanWeatherHud();
+    this._fiberOpticOverlay = createFiberOpticOverlay(this.viewer);
+    this._fiberOpticHud = createFiberOpticHud({
+      onItems: (items) => this._fiberOpticOverlay?.setItems(items),
+      onSelect: (it) => this.services.flyToLandmark?.(this.viewer, it.latitude, it.longitude)
+    });
     // The ground point under the mouse: the HUD's cursor line, read while
     // the line is on screen (the phone layout hides its corner). P copies
     // the point under the mouse either way.
@@ -2168,6 +2177,12 @@ export class StyleManager extends ShellFacade {
     overlayActionsStore.connect(null);
     overlayActionsStore.publish(null);
     this.celestialRing?.destroy();
+    this._medanWeatherHud?.destroy();
+    this._fiberOpticHud?.destroy();
+    this._fiberOpticOverlay?.destroy();
+    this._fiberOpticOverlay = null;
+    this._fiberOpticHud = null;
+    this._medanWeatherHud = null;
     this._visualSettings.destroy();
   }
 }

@@ -33,6 +33,8 @@ import { googlePlacesContextProxy } from './places.js';
 import { mapillaryProxy } from './mapillary.js';
 import { keySetupEndpoint } from '../standalone/key-setup.js';
 import { weatherProxy } from './weather.js';
+import { medanWeatherProxy } from './medanWeather.js';
+import { fiberOpticProxy } from './fiberOptic.js';
 import { firePerimetersProxy } from './firePerimeters.js';
 import { gnssIntegrityProxy } from './gnssIntegrity.js';
 import { ghostMapsProxy } from './ghostMaps.js';
@@ -94,6 +96,8 @@ function localProviderPlugins({
     googlePlacesContextProxy(),
     windProxy(),
     weatherProxy(),
+    medanWeatherProxy(),
+    fiberOpticProxy(),
     cycloneProxy(),
     openAqProxy(),
     airQualityFieldProxy(),

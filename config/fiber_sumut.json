@@ -1,0 +1,50 @@
+{
+  "scope": "sumatera-utara",
+  "corridors": [
+    {
+      "id": "fo-belawan-cls",
+      "name": "Koridor Pesisir & CLS Belawan",
+      "area": "Medan Utara / Belawan",
+      "type": "Submarine / Trunk Landing",
+      "status": "Active",
+      "latitude": 3.7847,
+      "longitude": 98.6914
+    },
+    {
+      "id": "fo-medan-metro",
+      "name": "Ring Metro Medan Pusat",
+      "area": "Medan Petisah / Balai Kota",
+      "type": "Metro Backbone",
+      "status": "Active",
+      "latitude": 3.5925,
+      "longitude": 98.672
+    },
+    {
+      "id": "fo-kualanamu-lintas-timur",
+      "name": "Koridor Kualanamu – Tebing Tinggi",
+      "area": "Deli Serdang – Tebing Tinggi",
+      "type": "Intercity Backbone",
+      "status": "Active",
+      "latitude": 3.52,
+      "longitude": 98.98
+    },
+    {
+      "id": "fo-siantar-toba",
+      "name": "Koridor Siantar – Parapat",
+      "area": "Pematangsiantar – Danau Toba",
+      "type": "Regional Trunk",
+      "status": "Active",
+      "latitude": 2.81,
+      "longitude": 99
+    },
+    {
+      "id": "fo-medan-binjai",
+      "name": "Koridor Medan – Binjai",
+      "area": "Medan Barat – Binjai",
+      "type": "Access / Metro Trunk",
+      "status": "Active",
+      "latitude": 3.598,
+      "longitude": 98.575
+    }
+  ]
+}

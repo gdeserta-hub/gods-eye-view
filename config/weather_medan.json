@@ -1,0 +1,33 @@
+{
+  "updatedAt": "2026-12-12T22:30:27.425Z",
+  "spots": [
+    {
+      "id": "medan-petisah",
+      "name": "Medan Petisah",
+      "latitude": 3.5952,
+      "longitude": 98.6657,
+      "weather": null
+    },
+    {
+      "id": "balai-kota-medan",
+      "name": "Balai Kota / Lapangan Merdeka",
+      "latitude": 3.59,
+      "longitude": 98.6776,
+      "weather": null
+    },
+    {
+      "id": "pelabuhan-belawan",
+      "name": "Pelabuhan Belawan",
+      "latitude": 3.7847,
+      "longitude": 98.6914,
+      "weather": null
+    },
+    {
+      "id": "kualanamu-airport",
+      "name": "Bandara Kualanamu",
+      "latitude": 3.6422,
+      "longitude": 98.8853,
+      "weather": null
+    }
+  ]
+}
